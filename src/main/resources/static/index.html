@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HostelHub | Enterprise Hostel Management System</title>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <!-- Custom Dashboard CSS -->
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<div class="app-wrapper">
+    <!-- Dark Navy Sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="brand-logo">
+                <i class="bi bi-buildings-fill"></i>
+            </div>
+            <div class="brand-text">
+                <span class="brand-title">HostelHub</span>
+                <span class="brand-subtitle">Campus Residence ERP</span>
+            </div>
+            <button class="btn-close-sidebar d-lg-none" id="closeSidebarBtn" aria-label="Close Sidebar">
+                <i class="bi bi-x-lg"></i>
+            </button>
+        </div>
+
+        <div class="sidebar-menu">
+            <div class="menu-label">MAIN NAVIGATION</div>
+            <ul class="nav flex-column" id="sidebarNav">
+                <li class="nav-item">
+                    <a class="nav-link active" href="#" data-section="dashboardSection">
+                        <i class="bi bi-grid-1x2-fill"></i>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#" data-section="studentsSection">
+                        <i class="bi bi-people-fill"></i>
+                        <span>Student Management</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#" data-section="addStudentSection">
+                        <i class="bi bi-person-plus-fill"></i>
+                        <span>Add Student</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#" data-section="roomsSection">
+                        <i class="bi bi-door-open-fill"></i>
+                        <span>Room Management</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#" data-section="feesSection">
+                        <i class="bi bi-wallet2"></i>
+                        <span>Fee Management</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#" data-section="reportsSection">
+                        <i class="bi bi-file-earmark-bar-graph-fill"></i>
+                        <span>Reports</span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+
+        <div class="sidebar-footer">
+            <div class="system-status">
+                <span class="status-dot"></span>
+                <span>MySQL Connected</span>
+            </div>
+            <small class="text-muted-light">Spring Boot 3.3 REST API</small>
+        </div>
+    </aside>
+
+    <!-- Sidebar Backdrop for Mobile -->
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <!-- Main Content Area -->
+    <div class="main-content">
+        <!-- Top Navigation Bar -->
+        <header class="top-navbar">
+            <div class="d-flex align-items-center gap-3">
+                <button class="btn btn-icon d-lg-none" id="openSidebarBtn" aria-label="Toggle Menu">
+                    <i class="bi bi-list fs-4"></i>
+                </button>
+                <div>
+                    <h1 class="page-title mb-0" id="headerPageTitle">Dashboard Overview</h1>
+                    <p class="page-subtitle mb-0 d-none d-sm-block">Real-time hostel occupancy, resident directory & fee ledger</p>
+                </div>
+            </div>
+
+            <div class="d-flex align-items-center gap-3">
+                <div class="date-badge d-none md-flex d-md-flex align-items-center gap-2">
+                    <i class="bi bi-calendar3 text-indigo"></i>
+                    <span id="currentDateDisplay">Loading date...</span>
+                </div>
+                <div class="admin-profile">
+                    <div class="admin-avatar">HW</div>
+                    <div class="admin-info d-none d-sm-block">
+                        <span class="admin-name">Hostel Warden</span>
+                        <span class="admin-role">System Administrator</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Dynamic Alert Notification Banner -->
+        <div id="alertContainer" class="container-fluid px-4 pt-3"></div>
+
+        <!-- Global Loading Bar -->
+        <div id="globalLoader" class="loading-bar d-none">
+            <div class="loading-bar-progress"></div>
+        </div>
+
+        <!-- ============================================================== -->
+        <!-- SECTION 1: DASHBOARD HOME                                      -->
+        <!-- ============================================================== -->
+        <main class="content-body container-fluid px-4 py-4">
+            <section id="dashboardSection" class="content-section active">
+                <div class="row g-4 mb-4">
+                    <div class="col-12 col-sm-6 col-xl-4">
+                        <div class="kpi-card">
+                            <div class="kpi-icon bg-indigo-soft text-indigo">
+                                <i class="bi bi-people-fill"></i>
+                            </div>
+                            <div class="kpi-details">
+                                <span class="kpi-label">Total Students</span>
+                                <h2 class="kpi-value" id="statTotalStudents">0</h2>
+                                <span class="kpi-meta">Active registered residents</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-12 col-sm-6 col-xl-4">
+                        <div class="kpi-card">
+                            <div class="kpi-icon bg-blue-soft text-blue">
+                                <i class="bi bi-door-closed-fill"></i>
+                            </div>
+                            <div class="kpi-details">
+                                <span class="kpi-label">Total Rooms Occupied</span>
+                                <h2 class="kpi-value" id="statRoomsOccupied">0</h2>
+                                <span class="kpi-meta">Distinct rooms assigned</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-12 col-sm-6 col-xl-4">
+                        <div class="kpi-card">
+                            <div class="kpi-icon bg-amber-soft text-amber">
+                                <i class="bi bi-exclamation-triangle-fill"></i>
+                            </div>
+                            <div class="kpi-details">
+                                <span class="kpi-label">Students With Pending Fees</span>
+                                <h2 class="kpi-value" id="statPendingCount">0</h2>
+                                <span class="kpi-meta">Accounts with balance &gt; &#8377;0</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-12 col-sm-6 col-xl-6">
+                        <div class="kpi-card">
+                            <div class="kpi-icon bg-emerald-soft text-emerald">
+                                <i class="bi bi-cash-coin"></i>
+                            </div>
+                            <div class="kpi-details">
+                                <span class="kpi-label">Total Fees Collected</span>
+                                <h2 class="kpi-value" id="statTotalCollected">&#8377;0.00</h2>
+                                <span class="kpi-meta">Cumulative paid hostel fees</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-12 col-sm-6 col-xl-6">
+                        <div class="kpi-card">
+                            <div class="kpi-icon bg-rose-soft text-rose">
+                                <i class="bi bi-receipt-cutoff"></i>
+                            </div>
+                            <div class="kpi-details">
+                                <span class="kpi-label">Total Pending Fees</span>
+                                <h2 class="kpi-value" id="statTotalPending">&#8377;0.00</h2>
+                                <span class="kpi-meta">Outstanding dues across all residents</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Admissions & Quick Actions -->
+                <div class="row g-4">
+                    <div class="col-12">
+                        <div class="dashboard-card">
+                            <div class="card-header-flex">
+                                <div>
+                                    <h5 class="card-title mb-1">Recent Hostel Residents</h5>
+                                    <p class="card-subtitle mb-0">Live overview from MySQL <code>HostelStudents</code> table</p>
+                                </div>
+                                <div class="d-flex gap-2">
+                                    <button class="btn btn-outline-secondary btn-sm" onclick="refreshAllData()">
+                                        <i class="bi bi-arrow-clockwise me-1"></i>Refresh
+                                    </button>
+                                    <button class="btn btn-indigo btn-sm" onclick="navigateToSection('addStudentSection')">
+                                        <i class="bi bi-plus-lg me-1"></i>New Admission
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="table-responsive">
+                                <table class="table table-hover align-middle custom-table mb-0">
+                                    <thead>
+                                        <tr>
+                                            <th>Student ID</th>
+                                            <th>Student Name</th>
+                                            <th>Room Number</th>
+                                            <th>Admission Date</th>
+                                            <th class="text-end">Fees Paid</th>
+                                            <th class="text-end">Pending Fees</th>
+                                            <th>Status</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="dashboardRecentTableBody">
+                                        <tr>
+                                            <td colspan="7" class="text-center py-4 text-muted">Loading student records...</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ============================================================== -->
+            <!-- SECTION 2: STUDENT MANAGEMENT                                  -->
+            <!-- ============================================================== -->
+            <section id="studentsSection" class="content-section">
+                <div class="dashboard-card">
+                    <div class="card-header-flex flex-wrap gap-3">
+                        <div>
+                            <h5 class="card-title mb-1">Student Directory &amp; Management</h5>
+                            <p class="card-subtitle mb-0">Search, inspect, edit, or remove resident records</p>
+                        </div>
+                        <div class="d-flex flex-wrap gap-2">
+                            <button class="btn btn-outline-secondary" id="refreshStudentsBtn">
+                                <i class="bi bi-arrow-clockwise me-1"></i>Refresh
+                            </button>
+                            <button class="btn btn-indigo" onclick="navigateToSection('addStudentSection')">
+                                <i class="bi bi-person-plus-fill me-1"></i>Add Student
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="row g-3 mb-4">
+                        <div class="col-12 col-md-6 col-lg-5">
+                            <div class="input-group">
+                                <span class="input-group-text bg-white border-end-0">
+                                    <i class="bi bi-search text-muted"></i>
+                                </span>
+                                <input type="text" id="studentSearchInput" class="form-control border-start-0"
+                                       placeholder="Search by Student ID or Student Name...">
+                                <button class="btn btn-outline-secondary" type="button" id="clearSearchBtn">Clear</button>
+                            </div>
+                        </div>
+                        <div class="col-12 col-md-6 col-lg-4">
+                            <div class="input-group">
+                                <input type="number" id="exactIdSearchInput" class="form-control" min="1"
+                                       placeholder="Fetch exact Student ID via API...">
+                                <button class="btn btn-outline-indigo" type="button" id="fetchByIdBtn">
+                                    <i class="bi bi-bullseye me-1"></i>Lookup ID
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle custom-table mb-0">
+                            <thead>
+                                <tr>
+                                    <th>StudentID</th>
+                                    <th>StudentName</th>
+                                    <th>RoomNumber</th>
+                                    <th>AdmissionDate</th>
+                                    <th class="text-end">FeesPaid</th>
+                                    <th class="text-end">PendingFees</th>
+                                    <th class="text-center">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="studentsTableBody">
+                                <tr>
+                                    <td colspan="7" class="text-center py-5 text-muted">
+                                        <div class="spinner-border spinner-border-sm text-indigo me-2" role="status"></div>
+                                        Loading students...
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ============================================================== -->
+            <!-- SECTION 3: ADD STUDENT FORM                                    -->
+            <!-- ============================================================== -->
+            <section id="addStudentSection" class="content-section">
+                <div class="row justify-content-center">
+                    <div class="col-12 col-lg-8">
+                        <div class="dashboard-card">
+                            <div class="card-header-flex">
+                                <div>
+                                    <h5 class="card-title mb-1">Register New Hostel Student</h5>
+                                    <p class="card-subtitle mb-0">StudentID is generated automatically by MySQL AUTO_INCREMENT</p>
+                                </div>
+                                <span class="badge bg-indigo-soft text-indigo px-3 py-2">POST /api/v1/hostel-students</span>
+                            </div>
+
+                            <form id="addStudentForm" novalidate>
+                                <div class="row g-3">
+                                    <div class="col-12 col-md-6">
+                                        <label for="addStudentName" class="form-label fw-semibold">Student Name <span class="text-danger">*</span></label>
+                                        <input type="text" class="form-control" id="addStudentName" maxlength="100"
+                                               placeholder="e.g., Aarav Sharma" required>
+                                        <div class="invalid-feedback">Please enter a valid student name (max 100 characters).</div>
+                                    </div>
+
+                                    <div class="col-12 col-md-6">
+                                        <label for="addRoomNumber" class="form-label fw-semibold">Room Number <span class="text-danger">*</span></label>
+                                        <input type="text" class="form-control" id="addRoomNumber" maxlength="10"
+                                               pattern="^[A-Za-z0-9]+(-[A-Za-z0-9]+)?$"
+                                               placeholder="e.g., 101 or A-204" required>
+                                        <div class="invalid-feedback">Room number cannot be negative and must be alphanumeric (e.g., 101 or A-102).</div>
+                                    </div>
+
+                                    <div class="col-12 col-md-4">
+                                        <label for="addAdmissionDate" class="form-label fw-semibold">Admission Date <span class="text-danger">*</span></label>
+                                        <input type="date" class="form-control" id="addAdmissionDate" min="1900-01-01" required>
+                                        <div class="invalid-feedback">Enter a valid 4-digit year date (not in the future).</div>
+                                    </div>
+
+                                    <div class="col-12 col-md-4">
+                                        <label for="addFeesPaid" class="form-label fw-semibold">Fees Paid (&#8377;) <span class="text-danger">*</span></label>
+                                        <input type="number" step="0.01" min="0" class="form-control" id="addFeesPaid"
+                                               placeholder="0.00" required>
+                                        <div class="invalid-feedback">Fees paid must be 0 or greater (max 2 decimal places).</div>
+                                    </div>
+
+                                    <div class="col-12 col-md-4">
+                                        <label for="addPendingFees" class="form-label fw-semibold">Pending Fees (&#8377;) <span class="text-danger">*</span></label>
+                                        <input type="number" step="0.01" min="0" class="form-control" id="addPendingFees"
+                                               placeholder="0.00" required>
+                                        <div class="invalid-feedback">Pending fees must be 0 or greater (max 2 decimal places).</div>
+                                    </div>
+                                </div>
+
+                                <hr class="my-4">
+
+                                <div class="d-flex flex-wrap justify-content-end gap-2">
+                                    <button type="button" class="btn btn-light border" onclick="navigateToSection('studentsSection')">
+                                        Cancel
+                                    </button>
+                                    <button type="reset" class="btn btn-outline-secondary" id="resetAddFormBtn">
+                                        <i class="bi bi-arrow-counterclockwise me-1"></i>Reset
+                                    </button>
+                                    <button type="submit" class="btn btn-indigo px-4">
+                                        <i class="bi bi-check-circle-fill me-1"></i>Save Student
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ============================================================== -->
+            <!-- SECTION 4: ROOM MANAGEMENT                                     -->
+            <!-- ============================================================== -->
+            <section id="roomsSection" class="content-section">
+                <div class="dashboard-card">
+                    <div class="card-header-flex">
+                        <div>
+                            <h5 class="card-title mb-1">Room Occupant Lookup</h5>
+                            <p class="card-subtitle mb-0">Query residents assigned to a specific room via <code>GET /reports/room</code></p>
+                        </div>
+                    </div>
+
+                    <form id="roomSearchForm" class="row g-3 align-items-end mb-4">
+                        <div class="col-12 col-sm-6 col-md-4">
+                            <label for="roomNumberInput" class="form-label fw-semibold">Room Number</label>
+                            <input type="text" class="form-control" id="roomNumberInput" maxlength="10"
+                                   pattern="^[A-Za-z0-9]+(-[A-Za-z0-9]+)?$"
+                                   placeholder="Enter room number (e.g., 101)" required>
+                        </div>
+                        <div class="col-12 col-sm-6 col-md-4">
+                            <button type="submit" class="btn btn-indigo">
+                                <i class="bi bi-search me-1"></i>Search Room Occupants
+                            </button>
+                        </div>
+                        <div class="col-12 col-md-4 text-md-end">
+                            <div class="occupant-counter-badge d-inline-flex align-items-center gap-2">
+                                <i class="bi bi-people-fill text-indigo"></i>
+                                <span>Occupants Returned: <strong id="roomOccupantCount">0</strong></span>
+                            </div>
+                        </div>
+                    </form>
+
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle custom-table mb-0">
+                            <thead>
+                                <tr>
+                                    <th>Student ID</th>
+                                    <th>Student Name</th>
+                                    <th>Room Number</th>
+                                    <th>Admission Date</th>
+                                    <th class="text-end">Fees Paid</th>
+                                    <th class="text-end">Pending Fees</th>
+                                </tr>
+                            </thead>
+                            <tbody id="roomReportTableBody">
+                                <tr>
+                                    <td colspan="6" class="text-center py-4 text-muted">
+                                        Enter a room number above and click "Search Room Occupants" to view assigned students.
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ============================================================== -->
+            <!-- SECTION 5: FEE MANAGEMENT                                      -->
+            <!-- ============================================================== -->
+            <section id="feesSection" class="content-section">
+                <div class="row g-4 mb-4">
+                    <div class="col-12 col-md-4">
+                        <div class="kpi-card">
+                            <div class="kpi-icon bg-emerald-soft text-emerald">
+                                <i class="bi bi-check2-circle"></i>
+                            </div>
+                            <div class="kpi-details">
+                                <span class="kpi-label">Total Fees Collected</span>
+                                <h3 class="kpi-value" id="feeTabCollected">&#8377;0.00</h3>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-4">
+                        <div class="kpi-card">
+                            <div class="kpi-icon bg-rose-soft text-rose">
+                                <i class="bi bi-exclamation-circle"></i>
+                            </div>
+                            <div class="kpi-details">
+                                <span class="kpi-label">Total Pending Fees</span>
+                                <h3 class="kpi-value" id="feeTabPending">&#8377;0.00</h3>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-4">
+                        <div class="kpi-card">
+                            <div class="kpi-icon bg-amber-soft text-amber">
+                                <i class="bi bi-person-exclamation"></i>
+                            </div>
+                            <div class="kpi-details">
+                                <span class="kpi-label">Pending Fee Defaulters</span>
+                                <h3 class="kpi-value" id="feeTabDefaulterCount">0</h3>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dashboard-card">
+                    <div class="card-header-flex flex-wrap gap-3">
+                        <div>
+                            <h5 class="card-title mb-1">Hostel Fee Ledger &amp; Defaulter Report</h5>
+                            <p class="card-subtitle mb-0">Toggle between all fee records and pending-fee defaulters</p>
+                        </div>
+                        <div class="btn-group" role="group" aria-label="Fee Filter">
+                            <button type="button" class="btn btn-indigo active" id="showAllFeesBtn">
+                                All Students
+                            </button>
+                            <button type="button" class="btn btn-outline-indigo" id="showPendingOnlyBtn">
+                                <i class="bi bi-funnel-fill me-1"></i>Pending Fees Only (&gt; &#8377;0)
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle custom-table mb-0">
+                            <thead>
+                                <tr>
+                                    <th>Student ID</th>
+                                    <th>Student Name</th>
+                                    <th>Room Number</th>
+                                    <th class="text-end">Fees Paid</th>
+                                    <th class="text-end">Pending Fees</th>
+                                    <th>Fee Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="feesTableBody">
+                                <tr>
+                                    <td colspan="6" class="text-center py-4 text-muted">Loading fee ledger...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ============================================================== -->
+            <!-- SECTION 6: REPORTS (ADMISSION DATE & PENDING FEES)             -->
+            <!-- ============================================================== -->
+            <section id="reportsSection" class="content-section">
+                <div class="dashboard-card mb-4">
+                    <div class="card-header-flex">
+                        <div>
+                            <h5 class="card-title mb-1">Admission Date-Range Report</h5>
+                            <p class="card-subtitle mb-0">Filter admissions between two dates via <code>GET /reports/admissions</code></p>
+                        </div>
+                    </div>
+
+                    <form id="admissionReportForm" class="row g-3 align-items-end mb-4">
+                        <div class="col-12 col-sm-6 col-md-4">
+                            <label for="reportStartDate" class="form-label fw-semibold">Start Date</label>
+                            <input type="date" class="form-control" id="reportStartDate" min="1900-01-01" max="9999-12-31" required>
+                        </div>
+                        <div class="col-12 col-sm-6 col-md-4">
+                            <label for="reportEndDate" class="form-label fw-semibold">End Date</label>
+                            <input type="date" class="form-control" id="reportEndDate" min="1900-01-01" max="9999-12-31" required>
+                        </div>
+                        <div class="col-12 col-md-4">
+                            <button type="submit" class="btn btn-indigo w-100 w-md-auto">
+                                <i class="bi bi-file-earmark-spreadsheet me-1"></i>Generate Report
+                            </button>
+                        </div>
+                    </form>
+
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle custom-table mb-0">
+                            <thead>
+                                <tr>
+                                    <th>Student ID</th>
+                                    <th>Student Name</th>
+                                    <th>Room Number</th>
+                                    <th>Admission Date</th>
+                                    <th class="text-end">Fees Paid</th>
+                                    <th class="text-end">Pending Fees</th>
+                                </tr>
+                            </thead>
+                            <tbody id="admissionReportTableBody">
+                                <tr>
+                                    <td colspan="6" class="text-center py-4 text-muted">
+                                        Select a Start Date and End Date above, then click "Generate Report".
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="dashboard-card">
+                    <div class="card-header-flex">
+                        <div>
+                            <h5 class="card-title mb-1">Pending Fees Report</h5>
+                            <p class="card-subtitle mb-0">Live list from <code>GET /api/v1/hostel-students/reports/pending-fees</code></p>
+                        </div>
+                        <button class="btn btn-outline-indigo btn-sm" onclick="loadPendingFeesReport()">
+                            <i class="bi bi-arrow-clockwise me-1"></i>Reload Report
+                        </button>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle custom-table mb-0">
+                            <thead>
+                                <tr>
+                                    <th>Student ID</th>
+                                    <th>Student Name</th>
+                                    <th>Room Number</th>
+                                    <th>Admission Date</th>
+                                    <th class="text-end">Fees Paid</th>
+                                    <th class="text-end">Pending Fees</th>
+                                </tr>
+                            </thead>
+                            <tbody id="reportsPendingTableBody">
+                                <tr>
+                                    <td colspan="6" class="text-center py-4 text-muted">Loading pending fees report...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+</div>
+
+<!-- ====================================================================== -->
+<!-- EDIT STUDENT MODAL                                                     -->
+<!-- ====================================================================== -->
+<div class="modal fade" id="editStudentModal" tabindex="-1" aria-labelledby="editStudentModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0 shadow-lg">
+            <div class="modal-header bg-navy text-white">
+                <h5 class="modal-title" id="editStudentModalLabel">
+                    <i class="bi bi-pencil-square me-2"></i>Edit Hostel Student
+                </h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <form id="editStudentForm" novalidate>
+                <div class="modal-body p-4">
+                    <div class="mb-3">
+                        <label for="editStudentId" class="form-label fw-semibold">Student ID</label>
+                        <input type="text" class="form-control bg-light" id="editStudentId" readonly>
+                    </div>
+                    <div class="mb-3">
+                        <label for="editStudentName" class="form-label fw-semibold">Student Name <span class="text-danger">*</span></label>
+                        <input type="text" class="form-control" id="editStudentName" maxlength="100" required>
+                        <div class="invalid-feedback">Student name cannot be empty.</div>
+                    </div>
+                    <div class="row g-3 mb-3">
+                        <div class="col-6">
+                            <label for="editRoomNumber" class="form-label fw-semibold">Room Number <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" id="editRoomNumber" maxlength="10"
+                                   pattern="^[A-Za-z0-9]+(-[A-Za-z0-9]+)?$" required>
+                            <div class="invalid-feedback">Cannot be negative; must be alphanumeric (e.g., 101 or A-102).</div>
+                        </div>
+                        <div class="col-6">
+                            <label for="editAdmissionDate" class="form-label fw-semibold">Admission Date <span class="text-danger">*</span></label>
+                            <input type="date" class="form-control" id="editAdmissionDate" min="1900-01-01" required>
+                            <div class="invalid-feedback">Enter a valid 4-digit year date (not in the future).</div>
+                        </div>
+                    </div>
+                    <div class="row g-3">
+                        <div class="col-6">
+                            <label for="editFeesPaid" class="form-label fw-semibold">Fees Paid (&#8377;) <span class="text-danger">*</span></label>
+                            <input type="number" step="0.01" min="0" class="form-control" id="editFeesPaid" required>
+                            <div class="invalid-feedback">Must be &ge; 0 (max 2 decimals).</div>
+                        </div>
+                        <div class="col-6">
+                            <label for="editPendingFees" class="form-label fw-semibold">Pending Fees (&#8377;) <span class="text-danger">*</span></label>
+                            <input type="number" step="0.01" min="0" class="form-control" id="editPendingFees" required>
+                            <div class="invalid-feedback">Must be &ge; 0 (max 2 decimals).</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer bg-light">
+                    <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-indigo">
+                        <i class="bi bi-save2 me-1"></i>Update Student
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- ====================================================================== -->
+<!-- DELETE CONFIRMATION MODAL                                              -->
+<!-- ====================================================================== -->
+<div class="modal fade" id="deleteConfirmModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-sm">
+        <div class="modal-content border-0 shadow">
+            <div class="modal-body text-center p-4">
+                <div class="delete-icon-circle mx-auto mb-3">
+                    <i class="bi bi-trash3-fill text-danger fs-4"></i>
+                </div>
+                <h5 class="fw-bold mb-2">Delete Student?</h5>
+                <p class="text-muted small mb-4" id="deleteConfirmText">
+                    Are you sure you want to permanently remove this student record?
+                </p>
+                <div class="d-flex justify-content-center gap-2">
+                    <button type="button" class="btn btn-light border px-3" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-danger px-3" id="confirmDeleteBtn">Delete</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Bootstrap 5 JS Bundle -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<!-- Application JavaScript -->
+<script src="/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,60 @@
+HELP.md
+
+# Maven build files
+target/
+build/
+dist/
+
+# Keep Maven wrapper JAR
+!.mvn/wrapper/maven-wrapper.jar
+
+# Allow target folders inside source code
+!**/src/main/**/target/
+!**/src/test/**/target/
+
+# Maven wrapper
+.mvn/wrapper/maven-wrapper.properties
+
+# Java compiled files
+*.class
+
+# Log files
+*.log
+
+# Environment and local configuration
+.env
+.env.*
+application-local.properties
+application-secret.properties
+
+# STS and Eclipse
+.apt_generated/
+.classpath
+.factorypath
+.project
+.settings/
+.springBeans
+.sts4-cache/
+
+# IntelliJ IDEA
+.idea/
+*.iws
+*.iml
+*.ipr
+
+# NetBeans
+/nbproject/private/
+/nbbuild/
+/nbdist/
+/.nb-gradle/
+
+# VS Code
+.vscode/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Temporary files
+*.tmp
+*.bak
