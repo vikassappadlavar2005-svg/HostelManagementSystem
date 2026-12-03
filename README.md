@@ -217,29 +217,23 @@ The backend supports database operations such as:
 
 ## 📸 Project Screenshots
 
-Add your screenshots to the `screenshots` folder in this repository.
+### Screenshot 1
+![HostelHub Screenshot 1](image1.png)
 
-### Login Page
+### Screenshot 2
+![HostelHub Screenshot 2](image2.png)
 
-![HostelHub Login Page](screenshots/login.png)
+### Screenshot 3
+![HostelHub Screenshot 3](image3.png)
 
-### Dashboard
+### Screenshot 4
+![HostelHub Screenshot 4](image4.png)
 
-![HostelHub Dashboard](screenshots/dashboard.png)
+### Screenshot 5
+![HostelHub Screenshot 5](image5.png)
 
-### Student Management
-
-![Student Management Page](screenshots/student-list.png)
-
-### Add Student
-
-![Add Student Page](screenshots/add-student.png)
-
-### Update Student
-
-![Update Student Page](screenshots/update-student.png)
-
----
+### Screenshot 6
+![HostelHub Screenshot 6](image6.png)
 
 ## 🌐 Live Deployment
 
