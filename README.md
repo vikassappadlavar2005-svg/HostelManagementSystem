@@ -215,6 +215,7 @@ The backend supports database operations such as:
 
 ---
 
+
 ## 📸 Project Screenshots
 
 ### Screenshot 1 – Dashboard
@@ -234,6 +235,7 @@ The backend supports database operations such as:
 
 ### Screenshot 6 – Project Interface
 ![Project Interface](image6.png)
+
 
 ## 🌐 Live Deployment
 
