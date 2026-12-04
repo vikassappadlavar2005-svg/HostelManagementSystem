@@ -217,23 +217,23 @@ The backend supports database operations such as:
 
 ## 📸 Project Screenshots
 
-### Dashboard
-![HostelHub Screenshot 1](image1.png)
- 
-### Student Management
-![HostelHub Screenshot 2](image2.png)
+### Screenshot 1 – Dashboard
+![Dashboard](image1.png)
 
-### Adding Student 
-![HostelHub Screenshot 3](image3.png)
+### Screenshot 2 – Student Management
+![Student Management](image2.png)
 
-### Room Management
-![HostelHub Screenshot 4](image4.png)
+### Screenshot 3 – Add Student
+![Add Student](image3.png)
 
-### Fee management
-![HostelHub Screenshot 5](image5.png)
+### Screenshot 4 – Room Management
+![Room Management](image4.png)
 
-### Reports
-![HostelHub Screenshot 6](image6.png)
+### Screenshot 5 – Fee Management
+![Fee Management](image5.png)
+
+### Screenshot 6 – Project Interface
+![Project Interface](image6.png)
 
 ## 🌐 Live Deployment
 
