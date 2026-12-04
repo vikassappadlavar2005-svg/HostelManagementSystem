@@ -219,7 +219,7 @@ The backend supports database operations such as:
 
 ### Dashboard
 ![HostelHub Screenshot 1](image1.png)
-
+ 
 ### Student Management
 ![HostelHub Screenshot 2](image2.png)
 
