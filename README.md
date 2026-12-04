@@ -223,7 +223,7 @@ The backend supports database operations such as:
 ### Student Management
 ![HostelHub Screenshot 2](image2.png)
 
-### Adding Student
+### Adding Student 
 ![HostelHub Screenshot 3](image3.png)
 
 ### Room Management
