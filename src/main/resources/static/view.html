@@ -1,0 +1,144 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hostel Management System - View Students</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="layout">
+
+    <aside class="sidebar">
+        <h2>Hostel Management</h2>
+        <p class="sidebar-subtitle">ADMIN PANEL</p>
+        <a href="index.html">Dashboard</a>
+        <a href="add.html">Add Student</a>
+        <a class="active" href="view.html">View Students</a>
+        <a href="delete.html">Delete Student</a>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h1>View Students</h1>
+                <p>All registered hostel students</p>
+            </div>
+            <a href="add.html" class="primary-link">+ Add Student</a>
+        </header>
+
+        <section class="content-card">
+            <h2>Student Records</h2>
+
+            <input
+                type="text"
+                id="searchInput"
+                class="search-input"
+                placeholder="Search by student name or room number..."
+            >
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Student ID</th>
+                            <th>Student Name</th>
+                            <th>Room Number</th>
+                            <th>Admission Date</th>
+                            <th>Fees Paid</th>
+                            <th>Pending Fees</th>
+                        </tr>
+                    </thead>
+                    <tbody id="studentTable">
+                        <tr>
+                            <td colspan="6">Loading student records...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p id="message" class="message"></p>
+        </section>
+
+    </main>
+</div>
+
+<script>
+let allStudents = [];
+
+async function loadStudents() {
+    const table = document.getElementById("studentTable");
+    const message = document.getElementById("message");
+
+    try {
+        const response = await fetch("/api/students");
+
+        if (!response.ok) {
+            throw new Error("Unable to load records");
+        }
+
+        allStudents = await response.json();
+        displayStudents(allStudents);
+        message.textContent = "";
+
+    } catch (error) {
+        table.innerHTML =
+            '<tr><td colspan="6">Unable to load student records.</td></tr>';
+        message.textContent = "Please check your server connection.";
+    }
+}
+
+function displayStudents(students) {
+    const table = document.getElementById("studentTable");
+
+    table.innerHTML = "";
+
+    if (students.length === 0) {
+        table.innerHTML =
+            '<tr><td colspan="6">No students found.</td></tr>';
+        return;
+    }
+
+    students.forEach(student => {
+        const row = document.createElement("tr");
+
+        const values = [
+            student.studentID,
+            student.studentName,
+            student.roomNumber,
+            student.admissionDate,
+            "₹" + Number(student.feesPaid || 0).toFixed(2),
+            "₹" + Number(student.pendingFees || 0).toFixed(2)
+        ];
+
+        values.forEach(value => {
+            const cell = document.createElement("td");
+            cell.textContent = value ?? "";
+            row.appendChild(cell);
+        });
+
+        table.appendChild(row);
+    });
+}
+
+document.getElementById("searchInput")
+.addEventListener("input", function() {
+    const search = this.value.toLowerCase();
+
+    const filtered = allStudents.filter(student =>
+        String(student.studentName || "").toLowerCase().includes(search) ||
+        String(student.roomNumber || "").toLowerCase().includes(search) ||
+        String(student.studentID || "").includes(search)
+    );
+
+    displayStudents(filtered);
+});
+
+loadStudents();
+</script>
+
+</body>
+</html>
