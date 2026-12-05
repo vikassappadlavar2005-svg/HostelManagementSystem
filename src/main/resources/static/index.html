@@ -96,7 +96,7 @@ async function loadDashboard() {
     const message = document.getElementById("dashboardMessage");
 
     try {
-        const response = await fetch("/api/students");
+        const response = await fetch("/api/v1/hostel-students");
 
         if (!response.ok) {
             throw new Error("Unable to load students");
