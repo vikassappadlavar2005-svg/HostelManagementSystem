@@ -4,255 +4,137 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Hostel Management System - Add Student</title>
+    <title>Hostel Management System - Dashboard</title>
     <link rel="stylesheet" href="css/style.css">
-
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            background: #f4f6fb;
-            margin: 0;
-        }
-
-        .page-header {
-            background: #111c35;
-            color: white;
-            padding: 22px;
-            text-align: center;
-            font-size: 24px;
-            font-weight: bold;
-        }
-
-        .form-container {
-            max-width: 550px;
-            margin: 40px auto;
-            padding: 30px;
-            background: white;
-            border-radius: 14px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
-        }
-
-        .form-container h2 {
-            text-align: center;
-            color: #1e293b;
-            margin-bottom: 25px;
-        }
-
-        label {
-            display: block;
-            margin-top: 16px;
-            margin-bottom: 7px;
-            font-weight: bold;
-            color: #334155;
-        }
-
-        input, select {
-            width: 100%;
-            padding: 12px;
-            border: 1px solid #cbd5e1;
-            border-radius: 7px;
-            font-size: 15px;
-            box-sizing: border-box;
-        }
-
-        input:focus, select:focus {
-            outline: none;
-            border-color: #4f46e5;
-        }
-
-        .submit-btn {
-            width: 100%;
-            padding: 13px;
-            margin-top: 25px;
-            background: #4f46e5;
-            color: white;
-            border: none;
-            border-radius: 7px;
-            font-size: 16px;
-            cursor: pointer;
-        }
-
-        .submit-btn:hover {
-            background: #4338ca;
-        }
-
-        .back-link {
-            display: block;
-            text-align: center;
-            margin-top: 20px;
-            color: #4f46e5;
-            text-decoration: none;
-        }
-
-        #message {
-            text-align: center;
-            margin-top: 15px;
-            font-weight: bold;
-        }
-
-        @media (max-width: 600px) {
-            .form-container {
-                margin: 20px;
-                padding: 20px;
-            }
-        }
-    </style>
 </head>
-
 <body>
 
-    <header class="page-header">
-    Hostel Management System
-</header>
-    <div class="form-container">
+<div class="layout">
 
-        <h2>Add Student Details</h2>
+    <aside class="sidebar">
+        <h2>Hostel Management</h2>
+        <p class="sidebar-subtitle">ADMIN PANEL</p>
 
-        <form id="studentForm">
+        <a class="active" href="index.html">Dashboard</a>
+        <a href="add.html">Add Student</a>
+        <a href="view.html">View Students</a>
+        <a href="delete.html">Delete Student</a>
+    </aside>
 
-            <label for="studentName">Student Name</label>
-            <input
-                type="text"
-                id="studentName"
-                name="studentName"
-                placeholder="Enter Student Name"
-                autocomplete="off"
-                required
-            >
+    <main class="main-content">
 
-            <label for="roomNumber">Room Number</label>
-            <select id="roomNumber" name="roomNumber" required>
-                <option value="">Select Room Number</option>
-                <option value="101">101</option>
-                <option value="102">102</option>
-                <option value="103">103</option>
-                <option value="201">201</option>
-                <option value="202">202</option>
-                <option value="203">203</option>
-                <option value="301">301</option>
-                <option value="302">302</option>
-            </select>
+        <header class="topbar">
+            <div>
+                <h1>Dashboard</h1>
+                <p>Welcome to Hostel Management System</p>
+            </div>
+            <span class="admin-label">Administrator</span>
+        </header>
 
-            <label for="admissionDate">Admission Date</label>
-            <input
-                type="date"
-                id="admissionDate"
-                name="admissionDate"
-                required
-            >
+        <section class="welcome">
+            <h2>Hostel Overview</h2>
+            <p>Manage student details and hostel fee records easily.</p>
+        </section>
 
-            <label for="feesPaid">Fees Paid</label>
-            <input
-                type="number"
-                id="feesPaid"
-                name="feesPaid"
-                min="0"
-                step="0.01"
-                placeholder="Enter Fees Paid"
-                required
-            >
+        <section class="stats-grid">
 
-            <label for="pendingFees">Pending Fees</label>
-            <input
-                type="number"
-                id="pendingFees"
-                name="pendingFees"
-                min="0"
-                step="0.01"
-                placeholder="Enter Pending Fees"
-                required
-            >
+            <div class="stat-card">
+                <p>Total Students</p>
+                <h2 id="totalStudents">0</h2>
+            </div>
 
-            <button type="submit" class="submit-btn">
-                Add Student
-            </button>
+            <div class="stat-card">
+                <p>Students With Pending Fees</p>
+                <h2 id="pendingStudents">0</h2>
+            </div>
 
-        </form>
+            <div class="stat-card">
+                <p>Total Fees Paid</p>
+                <h2 id="totalPaid">₹0.00</h2>
+            </div>
 
-        <p id="message"></p>
+            <div class="stat-card">
+                <p>Total Pending Fees</p>
+                <h2 id="totalPending">₹0.00</h2>
+            </div>
 
-        <a href="index.html" class="back-link">
-            Back to Dashboard
-        </a>
+        </section>
 
-    </div>
+        <section class="content-card">
+            <div class="section-heading">
+                <h2>Quick Operations</h2>
+            </div>
 
-    <script>
+            <div class="operation-grid">
+                <a href="add.html" class="operation-card">
+                    <span>＋</span>
+                    <h3>Add Student</h3>
+                    <p>Register a new hostel student.</p>
+                </a>
 
-        // Student name validation using addEventListener()
+                <a href="view.html" class="operation-card">
+                    <span>▤</span>
+                    <h3>View Students</h3>
+                    <p>View all registered students.</p>
+                </a>
 
-        const nameInput = document.getElementById("studentName");
+                <a href="delete.html" class="operation-card">
+                    <span>⌫</span>
+                    <h3>Delete Student</h3>
+                    <p>Remove a student record.</p>
+                </a>
+            </div>
+        </section>
 
-        nameInput.addEventListener("beforeinput", function(event) {
+        <p id="dashboardMessage" class="message"></p>
 
-            if (event.data && !/^[a-zA-Z ]+$/.test(event.data)) {
-                event.preventDefault();
-            }
+    </main>
+</div>
 
-        });
+<script>
+async function loadDashboard() {
+    const message = document.getElementById("dashboardMessage");
 
-        // Remove invalid characters from pasted text
+    try {
+        const response = await fetch("/api/students");
 
-        nameInput.addEventListener("input", function() {
+        if (!response.ok) {
+            throw new Error("Unable to load students");
+        }
 
-            this.value = this.value.replace(/[^a-zA-Z ]/g, "");
+        const students = await response.json();
 
-        });
+        const total = students.length;
 
-        // Add student details to database
+        const pendingCount = students.filter(student =>
+            Number(student.pendingFees) > 0
+        ).length;
 
-        document.getElementById("studentForm")
-        .addEventListener("submit", async function(event) {
+        const paid = students.reduce((sum, student) =>
+            sum + Number(student.feesPaid || 0), 0);
 
-            event.preventDefault();
+        const pending = students.reduce((sum, student) =>
+            sum + Number(student.pendingFees || 0), 0);
 
-            const message = document.getElementById("message");
+        document.getElementById("totalStudents").textContent = total;
+        document.getElementById("pendingStudents").textContent = pendingCount;
 
-            const student = {
-                studentName: nameInput.value.trim(),
-                roomNumber: document.getElementById("roomNumber").value,
-                admissionDate: document.getElementById("admissionDate").value,
-                feesPaid: document.getElementById("feesPaid").value,
-                pendingFees: document.getElementById("pendingFees").value
-            };
+        document.getElementById("totalPaid").textContent =
+            "₹" + paid.toFixed(2);
 
-            if (!/^[a-zA-Z]+(?: [a-zA-Z]+)*$/.test(student.studentName)) {
-                message.style.color = "red";
-                message.textContent = "Please enter a valid student name.";
-                return;
-            }
+        document.getElementById("totalPending").textContent =
+            "₹" + pending.toFixed(2);
 
-            try {
+        message.textContent = "";
 
-                const response = await fetch("/api/students", {
-                    method: "POST",
-                    headers: {
-                        "Content-Type": "application/json"
-                    },
-                    body: JSON.stringify(student)
-                });
+    } catch (error) {
+        message.textContent =
+            "Unable to load dashboard information. Please check the server.";
+    }
+}
 
-                if (!response.ok) {
-                    throw new Error("Unable to add student");
-                }
-
-                message.style.color = "green";
-                message.textContent = "Student added successfully!";
-
-                document.getElementById("studentForm").reset();
-
-            } catch (error) {
-
-                message.style.color = "red";
-                message.textContent =
-                    "Unable to add student. Please check the server.";
-
-            }
-
-        });
-
-    </script>
+loadDashboard();
+</script>
 
 </body>
 </html>
