@@ -69,27 +69,52 @@
 <script>
 let allStudents = [];
 
+
 async function loadStudents() {
-    const table = document.getElementById("studentTable");
-    const message = document.getElementById("message");
+    const tableBody = document.getElementById("studentTableBody");
 
     try {
-        const response = await fetch("/api/students");
+        const response = await fetch("/api/v1/hostel-students");
 
         if (!response.ok) {
-            throw new Error("Unable to load records");
+            throw new Error("Server Error: " + response.status);
         }
 
-        allStudents = await response.json();
-        displayStudents(allStudents);
-        message.textContent = "";
+        const students = await response.json();
+
+        tableBody.innerHTML = "";
+
+        if (students.length === 0) {
+            tableBody.innerHTML =
+                `<tr><td colspan="6">No students found.</td></tr>`;
+            return;
+        }
+
+        students.forEach(student => {
+            const row = `
+                <tr>
+                    <td>${student.studentId}</td>
+                    <td>${student.studentName}</td>
+                    <td>${student.roomNumber}</td>
+                    <td>${student.admissionDate}</td>
+                    <td>₹${student.feesPaid}</td>
+                    <td>₹${student.pendingFees}</td>
+                </tr>
+            `;
+
+            tableBody.innerHTML += row;
+        });
 
     } catch (error) {
-        table.innerHTML =
-            '<tr><td colspan="6">Unable to load student records.</td></tr>';
-        message.textContent = "Please check your server connection.";
+        console.error("Error loading students:", error);
+
+        tableBody.innerHTML =
+            `<tr><td colspan="6">Unable to load student records.</td></tr>`;
     }
 }
+
+loadStudents();
+
 
 function displayStudents(students) {
     const table = document.getElementById("studentTable");
