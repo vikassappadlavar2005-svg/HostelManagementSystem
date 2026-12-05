@@ -18,7 +18,7 @@
 
 ## 📌 Project Overview
 
-HostelHub is a web-based Hostel Management System developed to simplify and organize hostel-related activities.
+Hostel Management System is a web-based Hostel Management System developed to simplify and organize hostel-related activities.
 
 The application provides a user-friendly interface for managing student information, room allocation details, admission dates, and hostel fee records.
 
