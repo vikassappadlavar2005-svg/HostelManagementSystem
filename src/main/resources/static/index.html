@@ -1,99 +1,129 @@
 
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Hostel Management System - Add Student</title>
+
+    <link rel="stylesheet" href="css/style.css">
 
     <style>
         body {
             font-family: Arial, sans-serif;
-            background-color: #f2f5fa;
+            background: #f4f6fb;
             margin: 0;
-            padding: 0;
         }
 
-        h1 {
-            background-color: #1e3a5f;
+        .page-header {
+            background: #111c35;
             color: white;
+            padding: 22px;
             text-align: center;
-            padding: 20px;
-            margin: 0;
+            font-size: 24px;
+            font-weight: bold;
         }
 
-        .container {
-            width: 400px;
+        .form-container {
+            max-width: 550px;
             margin: 40px auto;
-            background-color: white;
-            padding: 25px;
-            border-radius: 10px;
-            box-shadow: 0 2px 10px #cccccc;
+            padding: 30px;
+            background: white;
+            border-radius: 14px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
         }
 
-        h2 {
+        .form-container h2 {
             text-align: center;
-            color: #1e3a5f;
+            color: #1e293b;
+            margin-bottom: 25px;
         }
 
         label {
             display: block;
-            margin-top: 15px;
+            margin-top: 16px;
+            margin-bottom: 7px;
             font-weight: bold;
+            color: #334155;
         }
 
         input, select {
             width: 100%;
-            padding: 10px;
-            margin-top: 7px;
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 7px;
+            font-size: 15px;
             box-sizing: border-box;
-            border: 1px solid #cccccc;
-            border-radius: 5px;
         }
 
-        button {
+        input:focus, select:focus {
+            outline: none;
+            border-color: #4f46e5;
+        }
+
+        .submit-btn {
             width: 100%;
-            padding: 12px;
-            margin-top: 20px;
-            background-color: #1e3a5f;
+            padding: 13px;
+            margin-top: 25px;
+            background: #4f46e5;
             color: white;
             border: none;
-            border-radius: 5px;
+            border-radius: 7px;
+            font-size: 16px;
             cursor: pointer;
         }
 
-        button:hover {
-            background-color: #315b8a;
+        .submit-btn:hover {
+            background: #4338ca;
+        }
+
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            color: #4f46e5;
+            text-decoration: none;
         }
 
         #message {
             text-align: center;
             margin-top: 15px;
+            font-weight: bold;
         }
 
-        .back {
-            text-align: center;
-            margin-top: 20px;
+        @media (max-width: 600px) {
+            .form-container {
+                margin: 20px;
+                padding: 20px;
+            }
         }
     </style>
 </head>
 
 <body>
 
-    <h1>Hostel Management System</h1>
+    <header class="page-header">
+        Hostel Management System
+    </header>
 
-    <div class="container">
+    <div class="form-container">
 
         <h2>Add Student Details</h2>
 
         <form id="studentForm">
 
-            <label>Student Name:</label>
-            <input type="text"
-                   id="studentName"
-                   name="studentName"
-                   placeholder="Enter Student Name"
-                   required>
+            <label for="studentName">Student Name</label>
+            <input
+                type="text"
+                id="studentName"
+                name="studentName"
+                placeholder="Enter Student Name"
+                autocomplete="off"
+                required
+            >
 
-            <label>Room Number:</label>
+            <label for="roomNumber">Room Number</label>
             <select id="roomNumber" name="roomNumber" required>
                 <option value="">Select Room Number</option>
                 <option value="101">101</option>
@@ -106,45 +136,54 @@
                 <option value="302">302</option>
             </select>
 
-            <label>Admission Date:</label>
-            <input type="date"
-                   id="admissionDate"
-                   name="admissionDate"
-                   required>
+            <label for="admissionDate">Admission Date</label>
+            <input
+                type="date"
+                id="admissionDate"
+                name="admissionDate"
+                required
+            >
 
-            <label>Fees Paid:</label>
-            <input type="number"
-                   id="feesPaid"
-                   name="feesPaid"
-                   min="0"
-                   step="0.01"
-                   placeholder="Enter Fees Paid"
-                   required>
+            <label for="feesPaid">Fees Paid</label>
+            <input
+                type="number"
+                id="feesPaid"
+                name="feesPaid"
+                min="0"
+                step="0.01"
+                placeholder="Enter Fees Paid"
+                required
+            >
 
-            <label>Pending Fees:</label>
-            <input type="number"
-                   id="pendingFees"
-                   name="pendingFees"
-                   min="0"
-                   step="0.01"
-                   placeholder="Enter Pending Fees"
-                   required>
+            <label for="pendingFees">Pending Fees</label>
+            <input
+                type="number"
+                id="pendingFees"
+                name="pendingFees"
+                min="0"
+                step="0.01"
+                placeholder="Enter Pending Fees"
+                required
+            >
 
-            <button type="submit">Add Student</button>
+            <button type="submit" class="submit-btn">
+                Add Student
+            </button>
 
         </form>
 
         <p id="message"></p>
 
-        <div class="back">
-            <a href="index.html">Back to Dashboard</a>
-        </div>
+        <a href="index.html" class="back-link">
+            Back to Dashboard
+        </a>
 
     </div>
 
     <script>
 
-        // Allow only English letters and spaces
+        // Student name validation using addEventListener()
+
         const nameInput = document.getElementById("studentName");
 
         nameInput.addEventListener("beforeinput", function(event) {
@@ -155,32 +194,34 @@
 
         });
 
-        // Remove invalid characters pasted into the field
+        // Remove invalid characters from pasted text
+
         nameInput.addEventListener("input", function() {
 
             this.value = this.value.replace(/[^a-zA-Z ]/g, "");
 
         });
 
-        // Submit student details
+        // Add student details to database
+
         document.getElementById("studentForm")
         .addEventListener("submit", async function(event) {
 
             event.preventDefault();
 
+            const message = document.getElementById("message");
+
             const student = {
-                studentName: document.getElementById("studentName").value.trim(),
+                studentName: nameInput.value.trim(),
                 roomNumber: document.getElementById("roomNumber").value,
                 admissionDate: document.getElementById("admissionDate").value,
                 feesPaid: document.getElementById("feesPaid").value,
                 pendingFees: document.getElementById("pendingFees").value
             };
 
-            const message = document.getElementById("message");
-
-            if (!/^[a-zA-Z ]+$/.test(student.studentName)) {
+            if (!/^[a-zA-Z]+(?: [a-zA-Z]+)*$/.test(student.studentName)) {
                 message.style.color = "red";
-                message.textContent = "Enter a valid student name.";
+                message.textContent = "Please enter a valid student name.";
                 return;
             }
 
@@ -194,20 +235,20 @@
                     body: JSON.stringify(student)
                 });
 
-                if (response.ok) {
-                    message.style.color = "green";
-                    message.textContent = "Student added successfully!";
-
-                    document.getElementById("studentForm").reset();
-                } else {
-                    message.style.color = "red";
-                    message.textContent = "Unable to add student. Please check your details.";
+                if (!response.ok) {
+                    throw new Error("Unable to add student");
                 }
+
+                message.style.color = "green";
+                message.textContent = "Student added successfully!";
+
+                document.getElementById("studentForm").reset();
 
             } catch (error) {
 
                 message.style.color = "red";
-                message.textContent = "Server connection failed.";
+                message.textContent =
+                    "Unable to add student. Please check the server.";
 
             }
 
