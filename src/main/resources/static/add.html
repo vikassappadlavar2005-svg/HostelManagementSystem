@@ -1,0 +1,257 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Hostel Management System - Add Student</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6fb;
+            margin: 0;
+        }
+
+        .page-header {
+            background: #111c35;
+            color: white;
+            padding: 22px;
+            text-align: center;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .form-container {
+            max-width: 550px;
+            margin: 40px auto;
+            padding: 30px;
+            background: white;
+            border-radius: 14px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+
+        h2 {
+            text-align: center;
+            color: #1e293b;
+        }
+
+        label {
+            display: block;
+            margin-top: 16px;
+            margin-bottom: 7px;
+            font-weight: bold;
+            color: #334155;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 7px;
+            font-size: 15px;
+            box-sizing: border-box;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: #4f46e5;
+        }
+
+        button {
+            width: 100%;
+            padding: 13px;
+            margin-top: 25px;
+            background: #4f46e5;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #4338ca;
+        }
+
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            color: #4f46e5;
+            text-decoration: none;
+        }
+
+        #message {
+            text-align: center;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        @media (max-width: 600px) {
+            .form-container {
+                margin: 20px;
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="page-header">
+        Hostel Management System
+    </header>
+
+    <div class="form-container">
+
+        <h2>Add Student Details</h2>
+
+        <form id="studentForm">
+
+            <label for="studentName">Student Name</label>
+            <input
+                type="text"
+                id="studentName"
+                name="studentName"
+                placeholder="Enter Student Name"
+                autocomplete="off"
+                required
+            >
+
+            <label for="roomNumber">Room Number</label>
+            <select id="roomNumber" name="roomNumber" required>
+                <option value="">Select Room Number</option>
+                <option value="101">101</option>
+                <option value="102">102</option>
+                <option value="103">103</option>
+                <option value="201">201</option>
+                <option value="202">202</option>
+                <option value="203">203</option>
+                <option value="301">301</option>
+                <option value="302">302</option>
+            </select>
+
+            <label for="admissionDate">Admission Date</label>
+            <input
+                type="date"
+                id="admissionDate"
+                name="admissionDate"
+                required
+            >
+
+            <label for="feesPaid">Fees Paid</label>
+            <input
+                type="number"
+                id="feesPaid"
+                name="feesPaid"
+                min="0"
+                step="0.01"
+                placeholder="Enter Fees Paid"
+                required
+            >
+
+            <label for="pendingFees">Pending Fees</label>
+            <input
+                type="number"
+                id="pendingFees"
+                name="pendingFees"
+                min="0"
+                step="0.01"
+                placeholder="Enter Pending Fees"
+                required
+            >
+
+            <button type="submit">Add Student</button>
+
+        </form>
+
+        <p id="message"></p>
+
+        <a href="index.html" class="back-link">
+            Back to Dashboard
+        </a>
+
+    </div>
+
+    <script>
+
+        // Student name validation using addEventListener()
+
+        const nameInput = document.getElementById("studentName");
+
+        nameInput.addEventListener("beforeinput", function(event) {
+
+            if (event.data && !/^[a-zA-Z ]+$/.test(event.data)) {
+                event.preventDefault();
+            }
+
+        });
+
+        // Remove invalid characters when text is pasted
+
+        nameInput.addEventListener("input", function() {
+
+            this.value = this.value.replace(/[^a-zA-Z ]/g, "");
+
+        });
+
+        // Submit student details
+
+        document.getElementById("studentForm")
+        .addEventListener("submit", async function(event) {
+
+            event.preventDefault();
+
+            const message = document.getElementById("message");
+
+            const student = {
+                studentName: nameInput.value.trim(),
+                roomNumber: document.getElementById("roomNumber").value,
+                admissionDate: document.getElementById("admissionDate").value,
+                feesPaid: Number(document.getElementById("feesPaid").value),
+                pendingFees: Number(document.getElementById("pendingFees").value)
+            };
+
+            if (!/^[a-zA-Z]+(?: [a-zA-Z]+)*$/.test(student.studentName)) {
+                message.style.color = "red";
+                message.textContent = "Please enter a valid student name.";
+                return;
+            }
+
+            try {
+
+                const response = await fetch("/api/students", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify(student)
+                });
+
+                if (!response.ok) {
+                    throw new Error("Unable to add student");
+                }
+
+                message.style.color = "green";
+                message.textContent = "Student added successfully!";
+
+                document.getElementById("studentForm").reset();
+
+            } catch (error) {
+
+                message.style.color = "red";
+                message.textContent =
+                    "Unable to add student. Please check the server.";
+
+            }
+
+        });
+
+    </script>
+
+</body>
+</html>
