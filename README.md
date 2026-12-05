@@ -1,4 +1,4 @@
-# 🏨 HostelHub – Hostel Management System
+# 🏨  – Hostel Management System
 
 <p align="center">
   <b>A Web-Based Hostel Management System</b>
