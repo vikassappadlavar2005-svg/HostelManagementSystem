@@ -216,37 +216,20 @@ The backend supports database operations such as:
 ---
 
 
-## 📸 Project Screenshots
+## Project Screenshots
 
-<p align="center">
-  <img src="https://raw.githubusercontent.com/vikassappadlavar2005-svg/HostelManagementSystem/main/image1.png" width="800">
-  <br><b>1. Dashboard</b>
-</p>
+### 1. Dashboard
+![Dashboard](DASHBOARD.png)
 
-<p align="center">
-  <img src="https://raw.githubusercontent.com/vikassappadlavar2005-svg/HostelManagementSystem/main/image2.png" width="800">
-  <br><b>2. Student Management</b>
-</p>
+### 2. Add Student
+![Add Student](ADD%20STUDENT.png)
 
-<p align="center">
-  <img src="https://raw.githubusercontent.com/vikassappadlavar2005-svg/HostelManagementSystem/main/image3.png" width="800">
-  <br><b>3. Add Student</b>
-</p>
+### 3. View Students
+![View Students](VIEWSTUDENT.png)
 
-<p align="center">
-  <img src="https://raw.githubusercontent.com/vikassappadlavar2005-svg/HostelManagementSystem/main/image4.png" width="800">
-  <br><b>4. Room Management</b>
-</p>
+### 4. Delete Student
+![Delete Student](DELETE%20STUDENT.png)
 
-<p align="center">
-  <img src="https://raw.githubusercontent.com/vikassappadlavar2005-svg/HostelManagementSystem/main/image5.png" width="800">
-  <br><b>5. Fee Management</b>
-</p>
-
-<p align="center">
-  <img src="https://raw.githubusercontent.com/vikassappadlavar2005-svg/HostelManagementSystem/main/image6.png" width="800">
-  <br><b>6. Project Interface</b>
-</p>
 
 
 ## 🌐 Live Deployment
