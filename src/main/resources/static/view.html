@@ -2,101 +2,536 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hostel Management System - View Students</title>
-    <link rel="stylesheet" href="css/style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Hostel Management System - Students</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f4f7fc;
+    color: #26344a;
+}
+
+/* Layout */
+.container {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* Sidebar */
+.sidebar {
+    width: 245px;
+    background: #172b4d;
+    color: white;
+    padding: 28px 18px;
+    flex-shrink: 0;
+}
+
+.logo {
+    font-size: 21px;
+    font-weight: bold;
+    margin-bottom: 40px;
+    line-height: 1.5;
+}
+
+.sidebar p {
+    color: #9eacc4;
+    font-size: 12px;
+    margin: 20px 12px 12px;
+    text-transform: uppercase;
+}
+
+.sidebar a {
+    display: block;
+    color: #dce5f5;
+    text-decoration: none;
+    padding: 13px 14px;
+    margin-bottom: 8px;
+    border-radius: 8px;
+    font-size: 15px;
+}
+
+.sidebar a:hover,
+.sidebar a.active {
+    background: #315da8;
+    color: white;
+}
+
+/* Main */
+.main {
+    flex: 1;
+    min-width: 0;
+    padding: 30px;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+}
+
+.topbar h1 {
+    font-size: 25px;
+}
+
+.topbar span {
+    color: #718096;
+    font-size: 14px;
+}
+
+/* Heading */
+.heading {
+    margin-bottom: 25px;
+}
+
+.heading h2 {
+    font-size: 24px;
+    margin-bottom: 8px;
+}
+
+.heading p {
+    color: #7b8798;
+}
+
+/* Statistics */
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.card {
+    background: white;
+    padding: 23px;
+    border-radius: 12px;
+    box-shadow: 0 3px 15px rgba(30, 50, 80, 0.06);
+    border: 1px solid #e9edf4;
+}
+
+.card p {
+    color: #78869b;
+    font-size: 14px;
+    margin-bottom: 12px;
+}
+
+.card h2 {
+    font-size: 27px;
+    color: #234b87;
+}
+
+/* Table section */
+.table-box {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 3px 15px rgba(30, 50, 80, 0.06);
+    border: 1px solid #e9edf4;
+}
+
+.table-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-bottom: 22px;
+}
+
+.table-header h3 {
+    font-size: 19px;
+}
+
+.controls {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+input {
+    padding: 11px 14px;
+    border: 1px solid #d9e1ec;
+    border-radius: 7px;
+    outline: none;
+    min-width: 190px;
+}
+
+input:focus {
+    border-color: #315da8;
+}
+
+button, .add-btn {
+    border: none;
+    padding: 11px 17px;
+    background: #315da8;
+    color: white;
+    border-radius: 7px;
+    cursor: pointer;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+button:hover, .add-btn:hover {
+    background: #23477f;
+}
+
+/* Table */
+.table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 750px;
+}
+
+th {
+    background: #f0f4fa;
+    color: #52647e;
+    text-align: left;
+    padding: 16px 14px;
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+td {
+    padding: 17px 14px;
+    border-bottom: 1px solid #edf0f5;
+    font-size: 14px;
+    white-space: nowrap;
+}
+
+tbody tr:hover {
+    background: #f8faff;
+}
+
+.id {
+    color: #315da8;
+    font-weight: bold;
+}
+
+.room {
+    background: #e9f1ff;
+    color: #315da8;
+    padding: 6px 10px;
+    border-radius: 5px;
+    font-weight: bold;
+}
+
+.status {
+    color: #218653;
+    font-weight: bold;
+}
+
+#message {
+    color: #718096;
+    margin-top: 18px;
+    font-size: 13px;
+}
+
+/* Responsive */
+@media(max-width: 850px) {
+    .sidebar {
+        width: 190px;
+    }
+
+    .main {
+        padding: 20px;
+    }
+
+    .stats {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media(max-width: 600px) {
+    .container {
+        display: block;
+    }
+
+    .sidebar {
+        width: 100%;
+        padding: 15px;
+    }
+
+    .logo {
+        margin-bottom: 15px;
+    }
+
+    .sidebar p {
+        display: none;
+    }
+
+    .sidebar a {
+        display: inline-block;
+        padding: 9px;
+    }
+
+    .main {
+        padding: 16px;
+    }
+}
+</style>
 </head>
 
 <body>
 
-    <h1>Hostel Management System</h1>
-    <h2>View Students</h2>
-    <p>All registered hostel students</p>
+<div class="container">
 
-    <a href="add.html">+ Add Student</a>
-    <br><br>
+    <!-- Sidebar -->
+    <aside class="sidebar">
 
-    <h3>Student Records</h3>
+        <div class="logo">
+            🏠 Hostel Management System
+        </div>
 
-    <table border="1" cellpadding="10">
-        <thead>
-            <tr>
-                <th>Student ID</th>
-                <th>Student Name</th>
-                <th>Room Number</th>
-                <th>Admission Date</th>
-                <th>Fees Paid</th>
-                <th>Pending Fees</th>
-            </tr>
-        </thead>
+        <p>Main Menu</p>
 
-        <tbody id="studentTableBody">
-            <tr>
-                <td colspan="6">Loading student records...</td>
-            </tr>
-        </tbody>
-    </table>
+        <a href="index.html">📊 Dashboard</a>
+        <a href="add.html">➕ Add Student</a>
+        <a href="view.html" class="active">👥 View Students</a>
+        <a href="delete.html">🗑 Delete Student</a>
 
-    <p id="dashboardMessage"></p>
+    </aside>
 
-    <br>
-    <a href="index.html">Back to Dashboard</a>
+    <!-- Main Content -->
+    <main class="main">
 
-    <script>
-        async function loadStudents() {
+        <div class="topbar">
+            <h1>Student Management</h1>
+            <span>Hostel Administration</span>
+        </div>
 
-            const tableBody = document.getElementById("studentTableBody");
-            const message = document.getElementById("dashboardMessage");
+        <div class="heading">
+            <h2>Student Records</h2>
+            <p>View and manage all registered hostel students.</p>
+        </div>
 
-            try {
-                const response = await fetch("/api/v1/hostel-students");
+        <!-- Statistics -->
+        <div class="stats">
 
-                if (!response.ok) {
-                    throw new Error("Server Error: " + response.status);
-                }
+            <div class="card">
+                <p>Total Students</p>
+                <h2 id="totalStudents">0</h2>
+            </div>
 
-                const students = await response.json();
+            <div class="card">
+                <p>Total Fees Paid</p>
+                <h2 id="totalFees">₹0</h2>
+            </div>
 
-                tableBody.innerHTML = "";
+            <div class="card">
+                <p>Pending Fees</p>
+                <h2 id="pendingFees">₹0</h2>
+            </div>
 
-                if (students.length === 0) {
-                    tableBody.innerHTML =
-                        '<tr><td colspan="6">No students found.</td></tr>';
-                    return;
-                }
+        </div>
 
-                students.forEach(student => {
+        <!-- Student Table -->
+        <div class="table-box">
 
-                    const row = document.createElement("tr");
+            <div class="table-header">
 
-                    row.innerHTML = `
-                        <td>${student.studentId}</td>
-                        <td>${student.studentName}</td>
-                        <td>${student.roomNumber}</td>
-                        <td>${student.admissionDate}</td>
-                        <td>₹${student.feesPaid}</td>
-                        <td>₹${student.pendingFees}</td>
-                    `;
+                <h3>All Students</h3>
 
-                    tableBody.appendChild(row);
-                });
+                <div class="controls">
 
-                message.textContent = "Student records loaded successfully.";
+                    <input
+                        type="text"
+                        id="searchInput"
+                        placeholder="Search student..."
+                        oninput="searchStudents()">
 
-            } catch (error) {
+                    <button onclick="loadStudents()">↻ Refresh</button>
 
-                console.error(error);
+                    <a href="add.html" class="add-btn">
+                        + Add Student
+                    </a>
 
-                tableBody.innerHTML =
-                    '<tr><td colspan="6">Unable to load student records.</td></tr>';
+                </div>
 
-                message.textContent = error.message;
-            }
+            </div>
+
+            <div class="table-wrapper">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Student ID</th>
+                            <th>Student Name</th>
+                            <th>Room Number</th>
+                            <th>Admission Date</th>
+                            <th>Fees Paid</th>
+                            <th>Pending Fees</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="studentTableBody">
+
+                        <tr>
+                            <td colspan="6">Loading student records...</td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <p id="message">Loading records...</p>
+
+        </div>
+
+    </main>
+
+</div>
+
+<script>
+
+let allStudents = [];
+
+const money = amount =>
+    Number(amount).toLocaleString("en-IN", {
+        style: "currency",
+        currency: "INR",
+        maximumFractionDigits: 2
+    });
+
+async function loadStudents() {
+
+    const tableBody = document.getElementById("studentTableBody");
+    const message = document.getElementById("message");
+
+    tableBody.innerHTML =
+        '<tr><td colspan="6">Loading student records...</td></tr>';
+
+    try {
+
+        const response = await fetch("/api/v1/hostel-students");
+
+        if (!response.ok) {
+            throw new Error("Server Error: " + response.status);
         }
 
-        loadStudents();
-    </script>
+        allStudents = await response.json();
+
+        document.getElementById("totalStudents").textContent =
+            allStudents.length;
+
+        const paid = allStudents.reduce(
+            (sum, student) => sum + Number(student.feesPaid || 0), 0
+        );
+
+        const pending = allStudents.reduce(
+            (sum, student) => sum + Number(student.pendingFees || 0), 0
+        );
+
+        document.getElementById("totalFees").textContent = money(paid);
+        document.getElementById("pendingFees").textContent = money(pending);
+
+        displayStudents(allStudents);
+
+        message.textContent =
+            "Showing " + allStudents.length + " student records.";
+
+    } catch (error) {
+
+        console.error(error);
+
+        tableBody.innerHTML =
+            '<tr><td colspan="6">Unable to load student records.</td></tr>';
+
+        message.textContent = error.message;
+    }
+}
+
+function displayStudents(students) {
+
+    const tableBody = document.getElementById("studentTableBody");
+
+    tableBody.innerHTML = "";
+
+    if (students.length === 0) {
+        tableBody.innerHTML =
+            '<tr><td colspan="6">No student records found.</td></tr>';
+        return;
+    }
+
+    students.forEach(student => {
+
+        const row = document.createElement("tr");
+
+        const values = [
+            student.studentId,
+            student.studentName,
+            student.roomNumber,
+            student.admissionDate,
+            money(student.feesPaid),
+            money(student.pendingFees)
+        ];
+
+        values.forEach((value, index) => {
+
+            const cell = document.createElement("td");
+            cell.textContent = value ?? "";
+
+            if (index === 0) cell.className = "id";
+            if (index === 2) {
+                const badge = document.createElement("span");
+                badge.className = "room";
+                badge.textContent = value ?? "";
+                cell.textContent = "";
+                cell.appendChild(badge);
+            }
+
+            if (index === 5 && Number(student.pendingFees) === 0) {
+                cell.className = "status";
+            }
+
+            row.appendChild(cell);
+        });
+
+        tableBody.appendChild(row);
+
+    });
+}
+
+function searchStudents() {
+
+    const search = document
+        .getElementById("searchInput")
+        .value.toLowerCase()
+        .trim();
+
+    const filtered = allStudents.filter(student =>
+        String(student.studentId).includes(search) ||
+        String(student.studentName).toLowerCase().includes(search) ||
+        String(student.roomNumber).toLowerCase().includes(search)
+    );
+
+    displayStudents(filtered);
+
+    document.getElementById("message").textContent =
+        "Showing " + filtered.length + " matching records.";
+}
+
+loadStudents();
+
+</script>
 
 </body>
 </html>
