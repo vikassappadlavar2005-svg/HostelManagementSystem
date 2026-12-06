@@ -1,49 +1,140 @@
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Hostel Management System - Delete Student</title>
+
     <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        .delete-container {
+            max-width: 600px;
+            margin: 30px auto;
+            padding: 30px;
+        }
+
+        .delete-container h2 {
+            margin-bottom: 10px;
+        }
+
+        .delete-container p {
+            margin-bottom: 20px;
+        }
+
+        .delete-container label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+
+        .delete-container input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            margin-bottom: 20px;
+            font-size: 15px;
+        }
+
+        .danger-button {
+            background-color: #dc3545;
+            color: white;
+            border: none;
+            padding: 12px 22px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        .danger-button:hover {
+            background-color: #b02a37;
+        }
+
+        .danger-button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .message {
+            margin-top: 20px;
+            font-weight: bold;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 20px;
+        }
+    </style>
+
 </head>
+
 <body>
 
 <div class="layout">
 
+    <!-- SIDEBAR -->
+
     <aside class="sidebar">
+
         <h2>Hostel Management</h2>
+
         <p class="sidebar-subtitle">ADMIN PANEL</p>
+
         <a href="index.html">Dashboard</a>
+
         <a href="add.html">Add Student</a>
+
         <a href="view.html">View Students</a>
+
         <a class="active" href="delete.html">Delete Student</a>
+
     </aside>
+
+
+    <!-- MAIN CONTENT -->
 
     <main class="main-content">
 
         <header class="topbar">
+
             <div>
                 <h1>Delete Student</h1>
+
                 <p>Remove a student from hostel records</p>
             </div>
+
         </header>
+
+
+        <!-- DELETE FORM -->
 
         <section class="content-card delete-container">
 
             <h2>Delete Student Record</h2>
 
+            <p>Enter the Student ID to delete the student record.</p>
+
             <label for="studentID">Student ID</label>
+
             <input
                 type="number"
                 id="studentID"
-                class="search-input"
                 min="1"
                 placeholder="Enter Student ID"
             >
 
-            <button class="danger-button" onclick="deleteStudent()">
+            <button
+                type="button"
+                class="danger-button"
+                id="deleteButton"
+                onclick="deleteStudent()">
+
                 Delete Student
+
             </button>
 
             <p id="message" class="message"></p>
@@ -55,45 +146,130 @@
         </section>
 
     </main>
+
 </div>
 
+
+<!-- JAVASCRIPT -->
+
 <script>
+
 async function deleteStudent() {
 
-    const id = document.getElementById("studentID").value;
+    const id = document.getElementById("studentID").value.trim();
+
     const message = document.getElementById("message");
 
-    if (!id || Number(id) <= 0) {
+    const button = document.getElementById("deleteButton");
+
+
+    // CHECK STUDENT ID
+
+    if (id === "" || Number(id) <= 0 || !Number.isInteger(Number(id))) {
+
         message.style.color = "red";
+
         message.textContent = "Please enter a valid Student ID.";
+
         return;
     }
 
-    if (!confirm("Are you sure you want to delete this student?")) {
+
+    // CONFIRM DELETION
+
+    const confirmDelete = confirm(
+        "Are you sure you want to delete Student ID " + id + "?"
+    );
+
+    if (!confirmDelete) {
         return;
     }
+
+
+    // DISABLE BUTTON
+
+    button.disabled = true;
+
+    button.textContent = "Deleting...";
+
+    message.style.color = "blue";
+
+    message.textContent = "Please wait...";
+
 
     try {
-        const response = await fetch("/api/v1/hostel-students/" + id, {
-    method: "DELETE"
-});
-        });
 
-        if (!response.ok) {
-            throw new Error("Unable to delete student");
+        // CALL SPRING BOOT DELETE API
+
+        const response = await fetch(
+            "/api/v1/hostel-students/" + id,
+            {
+                method: "DELETE"
+            }
+        );
+
+
+        // SUCCESS
+
+        if (response.status === 204 || response.ok) {
+
+            message.style.color = "green";
+
+            message.textContent =
+                "Student deleted successfully!";
+
+            document.getElementById("studentID").value = "";
+
         }
 
-        message.style.color = "green";
-        message.textContent = "Student deleted successfully!";
 
-        document.getElementById("studentID").value = "";
+        // STUDENT NOT FOUND
 
-    } catch (error) {
-        message.style.color = "red";
-        message.textContent =
-            "Unable to delete student. Check the Student ID and server.";
+        else if (response.status === 404) {
+
+            message.style.color = "red";
+
+            message.textContent =
+                "Student ID not found.";
+
+        }
+
+
+        // OTHER SERVER ERRORS
+
+        else {
+
+            const errorText = await response.text();
+
+            throw new Error(
+                "Server Error " + response.status + ": " + errorText
+            );
+
+        }
+
     }
+
+    catch (error) {
+
+        console.error("Delete Student Error:", error);
+
+        message.style.color = "red";
+
+        message.textContent =
+            "Unable to delete student. " + error.message;
+
+    }
+
+    finally {
+
+        button.disabled = false;
+
+        button.textContent = "Delete Student";
+
+    }
+
 }
+
 </script>
 
 </body>
