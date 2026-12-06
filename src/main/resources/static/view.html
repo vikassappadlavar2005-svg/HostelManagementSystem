@@ -7,163 +7,96 @@
     <title>Hostel Management System - View Students</title>
     <link rel="stylesheet" href="css/style.css">
 </head>
+
 <body>
 
-<div class="layout">
+    <h1>Hostel Management System</h1>
+    <h2>View Students</h2>
+    <p>All registered hostel students</p>
 
-    <aside class="sidebar">
-        <h2>Hostel Management</h2>
-        <p class="sidebar-subtitle">ADMIN PANEL</p>
-        <a href="index.html">Dashboard</a>
-        <a href="add.html">Add Student</a>
-        <a class="active" href="view.html">View Students</a>
-        <a href="delete.html">Delete Student</a>
-    </aside>
+    <a href="add.html">+ Add Student</a>
+    <br><br>
 
-    <main class="main-content">
+    <h3>Student Records</h3>
 
-        <header class="topbar">
-            <div>
-                <h1>View Students</h1>
-                <p>All registered hostel students</p>
-            </div>
-            <a href="add.html" class="primary-link">+ Add Student</a>
-        </header>
+    <table border="1" cellpadding="10">
+        <thead>
+            <tr>
+                <th>Student ID</th>
+                <th>Student Name</th>
+                <th>Room Number</th>
+                <th>Admission Date</th>
+                <th>Fees Paid</th>
+                <th>Pending Fees</th>
+            </tr>
+        </thead>
 
-        <section class="content-card">
-            <h2>Student Records</h2>
+        <tbody id="studentTableBody">
+            <tr>
+                <td colspan="6">Loading student records...</td>
+            </tr>
+        </tbody>
+    </table>
 
-            <input
-                type="text"
-                id="searchInput"
-                class="search-input"
-                placeholder="Search by student name or room number..."
-            >
+    <p id="dashboardMessage"></p>
 
-            <div class="table-wrapper">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>Student ID</th>
-                            <th>Student Name</th>
-                            <th>Room Number</th>
-                            <th>Admission Date</th>
-                            <th>Fees Paid</th>
-                            <th>Pending Fees</th>
-                        </tr>
-                    </thead>
-                    <tbody id="studentTable">
-                        <tr>
-                            <td colspan="6">Loading student records...</td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
+    <br>
+    <a href="index.html">Back to Dashboard</a>
 
-            <p id="message" class="message"></p>
-        </section>
+    <script>
+        async function loadStudents() {
 
-    </main>
-</div>
+            const tableBody = document.getElementById("studentTableBody");
+            const message = document.getElementById("dashboardMessage");
 
-<script>
-let allStudents = [];
+            try {
+                const response = await fetch("/api/v1/hostel-students");
 
+                if (!response.ok) {
+                    throw new Error("Server Error: " + response.status);
+                }
 
-async function loadStudents() {
-    const tableBody = document.getElementById("studentTableBody");
+                const students = await response.json();
 
-    try {
-        const response = await fetch("/api/v1/hostel-students");
+                tableBody.innerHTML = "";
 
-        if (!response.ok) {
-            throw new Error("Server Error: " + response.status);
+                if (students.length === 0) {
+                    tableBody.innerHTML =
+                        '<tr><td colspan="6">No students found.</td></tr>';
+                    return;
+                }
+
+                students.forEach(student => {
+
+                    const row = document.createElement("tr");
+
+                    row.innerHTML = `
+                        <td>${student.studentId}</td>
+                        <td>${student.studentName}</td>
+                        <td>${student.roomNumber}</td>
+                        <td>${student.admissionDate}</td>
+                        <td>₹${student.feesPaid}</td>
+                        <td>₹${student.pendingFees}</td>
+                    `;
+
+                    tableBody.appendChild(row);
+                });
+
+                message.textContent = "Student records loaded successfully.";
+
+            } catch (error) {
+
+                console.error(error);
+
+                tableBody.innerHTML =
+                    '<tr><td colspan="6">Unable to load student records.</td></tr>';
+
+                message.textContent = error.message;
+            }
         }
 
-        const students = await response.json();
-
-        tableBody.innerHTML = "";
-
-        if (students.length === 0) {
-            tableBody.innerHTML =
-                `<tr><td colspan="6">No students found.</td></tr>`;
-            return;
-        }
-
-        students.forEach(student => {
-            const row = `
-                <tr>
-                    <td>${student.studentId}</td>
-                    <td>${student.studentName}</td>
-                    <td>${student.roomNumber}</td>
-                    <td>${student.admissionDate}</td>
-                    <td>₹${student.feesPaid}</td>
-                    <td>₹${student.pendingFees}</td>
-                </tr>
-            `;
-
-            tableBody.innerHTML += row;
-        });
-
-    } catch (error) {
-        console.error("Error loading students:", error);
-
-        tableBody.innerHTML =
-            `<tr><td colspan="6">Unable to load student records.</td></tr>`;
-    }
-}
-
-loadStudents();
-
-
-function displayStudents(students) {
-    const table = document.getElementById("studentTable");
-
-    table.innerHTML = "";
-
-    if (students.length === 0) {
-        table.innerHTML =
-            '<tr><td colspan="6">No students found.</td></tr>';
-        return;
-    }
-
-    students.forEach(student => {
-        const row = document.createElement("tr");
-
-        const values = [
-            student.studentID,
-            student.studentName,
-            student.roomNumber,
-            student.admissionDate,
-            "₹" + Number(student.feesPaid || 0).toFixed(2),
-            "₹" + Number(student.pendingFees || 0).toFixed(2)
-        ];
-
-        values.forEach(value => {
-            const cell = document.createElement("td");
-            cell.textContent = value ?? "";
-            row.appendChild(cell);
-        });
-
-        table.appendChild(row);
-    });
-}
-
-document.getElementById("searchInput")
-.addEventListener("input", function() {
-    const search = this.value.toLowerCase();
-
-    const filtered = allStudents.filter(student =>
-        String(student.studentName || "").toLowerCase().includes(search) ||
-        String(student.roomNumber || "").toLowerCase().includes(search) ||
-        String(student.studentID || "").includes(search)
-    );
-
-    displayStudents(filtered);
-});
-
-loadStudents();
-</script>
+        loadStudents();
+    </script>
 
 </body>
 </html>
