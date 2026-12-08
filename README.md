@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <a href="https://hostelmanagementsystem-production-6d725885.up.railway.app/">
+  <a href=<"https://hostelmanagementsystem-production-24b87fbe.up.railway.app/index.html">
     🌐 Live Project
   </a>
 </p>
@@ -216,7 +216,8 @@ The backend supports database operations such as:
 ---
 
 
-## Project Screenshots
+
+## 📸 Project Screenshots
 
 ### 1. Dashboard
 ![Dashboard](DASHBOARD.png)
@@ -229,6 +230,7 @@ The backend supports database operations such as:
 
 ### 4. Delete Student
 ![Delete Student](DELETE%20STUDENT.png)
+
 
 
 
