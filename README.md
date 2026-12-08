@@ -8,11 +8,13 @@
   A simple and efficient application for managing hostel student records, room details, admission information, and fee details.
 </p>
 
+
 <p align="center">
-  <a href=<"https://hostelmanagementsystem-production-24b87fbe.up.railway.app/index.html">
+  <a href="https://hostelmanagementsystem-production-24b87fbe.up.railway.app/index.html" target="_blank">
     🌐 Live Project
   </a>
 </p>
+
 
 ---
 
@@ -239,8 +241,8 @@ The backend supports database operations such as:
 The application is deployed using Railway.
 
 **Live Website:**
+https://hostelmanagementsystem-production-24b87fbe.up.railway.app/index.html
 
-https://hostelmanagementsystem-production-6d725885.up.railway.app/
 
 ### Deployment Technologies
 
