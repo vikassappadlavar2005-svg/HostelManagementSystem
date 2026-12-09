@@ -1,6 +1,7 @@
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -77,6 +78,11 @@
             background: #4338ca;
         }
 
+        button:disabled {
+            background: #94a3b8;
+            cursor: not-allowed;
+        }
+
         .back-link {
             display: block;
             text-align: center;
@@ -89,6 +95,7 @@
             text-align: center;
             margin-top: 15px;
             font-weight: bold;
+            line-height: 1.6;
         }
 
         @media (max-width: 600px) {
@@ -96,15 +103,25 @@
                 margin: 20px;
                 padding: 20px;
             }
+
+            .page-header {
+                font-size: 20px;
+            }
         }
     </style>
+
 </head>
 
 <body>
 
+    <!-- PAGE HEADER -->
+
     <header class="page-header">
         Hostel Management System
     </header>
+
+
+    <!-- ADD STUDENT FORM -->
 
     <div class="form-container">
 
@@ -112,19 +129,29 @@
 
         <form id="studentForm">
 
+            <!-- STUDENT NAME -->
+
             <label for="studentName">Student Name</label>
+
             <input
                 type="text"
                 id="studentName"
                 name="studentName"
                 placeholder="Enter Student Name"
                 autocomplete="off"
+                maxlength="100"
                 required
             >
 
+
+            <!-- ROOM NUMBER -->
+
             <label for="roomNumber">Room Number</label>
+
             <select id="roomNumber" name="roomNumber" required>
+
                 <option value="">Select Room Number</option>
+
                 <option value="101">101</option>
                 <option value="102">102</option>
                 <option value="103">103</option>
@@ -133,9 +160,14 @@
                 <option value="203">203</option>
                 <option value="301">301</option>
                 <option value="302">302</option>
+
             </select>
 
+
+            <!-- ADMISSION DATE -->
+
             <label for="admissionDate">Admission Date</label>
+
             <input
                 type="date"
                 id="admissionDate"
@@ -143,7 +175,11 @@
                 required
             >
 
-            <label for="feesPaid">Fees Paid</label>
+
+            <!-- FEES PAID -->
+
+            <label for="feesPaid">Fees Paid (₹)</label>
+
             <input
                 type="number"
                 id="feesPaid"
@@ -154,7 +190,11 @@
                 required
             >
 
-            <label for="pendingFees">Pending Fees</label>
+
+            <!-- PENDING FEES -->
+
+            <label for="pendingFees">Pending Fees (₹)</label>
+
             <input
                 type="number"
                 id="pendingFees"
@@ -165,35 +205,68 @@
                 required
             >
 
-           <button type="submit" id="submitButton" class="primary-link">
-    Add Student
-</button>
+
+            <!-- SUBMIT BUTTON -->
+
+            <button
+                type="submit"
+                id="submitButton"
+                class="primary-link">
+
+                Add Student
+
+            </button>
 
         </form>
 
-        <p id="message"></p>
+
+        <!-- SUCCESS OR ERROR MESSAGE -->
+
+        <p id="message" role="status" aria-live="polite"></p>
+
+
+        <!-- BACK TO DASHBOARD -->
 
         <a href="index.html" class="back-link">
-            Back to Dashboard
+            ← Back to Dashboard
         </a>
 
     </div>
 
+
+    <!-- JAVASCRIPT -->
+
     <script>
 
-        // Student name validation using addEventListener()
+        const API_URL = "/api/v1/hostel-students";
+
+        const form = document.getElementById("studentForm");
 
         const nameInput = document.getElementById("studentName");
+
+        const message = document.getElementById("message");
+
+        const submitButton = document.getElementById("submitButton");
+
+        // Prevent duplicate form submissions
+
+        let isSubmitting = false;
+
+
+        // 1. STUDENT NAME VALIDATION
 
         nameInput.addEventListener("beforeinput", function(event) {
 
             if (event.data && !/^[a-zA-Z ]+$/.test(event.data)) {
+
                 event.preventDefault();
+
             }
 
         });
 
-        // Remove invalid characters when text is pasted
+
+        // Remove invalid characters when typing or pasting
 
         nameInput.addEventListener("input", function() {
 
@@ -201,53 +274,181 @@
 
         });
 
-        // Submit student details
 
-        document.getElementById("studentForm")
-        .addEventListener("submit", async function(event) {
+        // 2. FORM SUBMISSION
+
+        form.addEventListener("submit", async function(event) {
 
             event.preventDefault();
 
-            const message = document.getElementById("message");
 
-            const student = {
-                studentName: nameInput.value.trim(),
-                roomNumber: document.getElementById("roomNumber").value,
-                admissionDate: document.getElementById("admissionDate").value,
-                feesPaid: Number(document.getElementById("feesPaid").value),
-                pendingFees: Number(document.getElementById("pendingFees").value)
-            };
+            // Stop repeated submissions
 
-            if (!/^[a-zA-Z]+(?: [a-zA-Z]+)*$/.test(student.studentName)) {
-                message.style.color = "red";
-                message.textContent = "Please enter a valid student name.";
+            if (isSubmitting) {
                 return;
             }
 
+
+            // Get student details
+
+            const studentName = nameInput.value.trim();
+
+            const roomNumber =
+                document.getElementById("roomNumber").value;
+
+            const admissionDate =
+                document.getElementById("admissionDate").value;
+
+            const feesValue =
+                document.getElementById("feesPaid").value;
+
+            const pendingValue =
+                document.getElementById("pendingFees").value;
+
+
+            // 3. VALIDATE STUDENT NAME
+
+            if (!/^[a-zA-Z]+(?: [a-zA-Z]+)*$/.test(studentName)) {
+
+                message.style.color = "red";
+
+                message.textContent =
+                    "Please enter a valid student name.";
+
+                return;
+
+            }
+
+
+            // 4. VALIDATE ALL FIELDS
+
+            if (
+                !roomNumber ||
+                !admissionDate ||
+                feesValue === "" ||
+                pendingValue === "" ||
+                !Number.isFinite(Number(feesValue)) ||
+                !Number.isFinite(Number(pendingValue)) ||
+                Number(feesValue) < 0 ||
+                Number(pendingValue) < 0
+            ) {
+
+                message.style.color = "red";
+
+                message.textContent =
+                    "Please enter valid details in all fields.";
+
+                return;
+
+            }
+
+
+            // 5. CREATE STUDENT OBJECT
+
+            // Student ID is NOT included.
+            // MySQL generates it automatically.
+
+            const student = {
+
+                studentName: studentName,
+
+                roomNumber: roomNumber,
+
+                admissionDate: admissionDate,
+
+                feesPaid: Number(feesValue),
+
+                pendingFees: Number(pendingValue)
+
+            };
+
+
+            // 6. DISABLE BUTTON
+
+            isSubmitting = true;
+
+            submitButton.disabled = true;
+
+            submitButton.textContent = "Saving...";
+
+            message.style.color = "#334155";
+
+            message.textContent = "Saving student details...";
+
+
+            // 7. SEND DATA TO SPRING BOOT
+
             try {
 
-                const response = await fetch("/api/v1/hostel-students", {
+                const response = await fetch(API_URL, {
+
                     method: "POST",
+
                     headers: {
+
                         "Content-Type": "application/json"
+
                     },
+
                     body: JSON.stringify(student)
+
                 });
 
+
+                // Check server response
+
                 if (!response.ok) {
-                    throw new Error("Unable to add student");
+
+                    const errorText = await response.text();
+
+                    throw new Error(
+                        errorText || "Unable to add student."
+                    );
+
                 }
 
-                message.style.color = "green";
-                message.textContent = "Student added successfully!";
 
-                document.getElementById("studentForm").reset();
+                // Get the newly created student details
+
+                const savedStudent = await response.json();
+
+
+                // 8. SUCCESS MESSAGE
+
+                message.style.color = "green";
+
+                message.textContent =
+                    "Student added successfully! Student ID: " +
+                    savedStudent.studentId;
+
+
+                // Clear the form
+
+                form.reset();
+
 
             } catch (error) {
 
+                // 9. ERROR MESSAGE
+
                 message.style.color = "red";
+
                 message.textContent =
                     "Unable to add student. Please check the server.";
+
+
+                console.error("Add Student Error:", error);
+
+
+            } finally {
+
+                // 10. ENABLE BUTTON AGAIN
+
+                isSubmitting = false;
+
+                submitButton.disabled = false;
+
+                submitButton.textContent = "Add Student";
 
             }
 
