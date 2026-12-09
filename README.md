@@ -219,19 +219,28 @@ The backend supports database operations such as:
 
 
 
-## 📸 Project Screenshots
 
-### 1. Dashboard
-![Dashboard](DASHBOARD.png)
+<h2 align="center">📸 Project Screenshots</h2>
 
-### 2. Add Student
-![Add Student](ADD%20STUDENT.png)
+<h3 align="center">1. Dashboard</h3>
+<p align="center">
+  <img src="DASHBOARD.png" alt="Dashboard" width="800">
+</p>
 
-### 3. View Students
-![View Students](VIEWSTUDENT.png)
+<h3 align="center">2. Add Student</h3>
+<p align="center">
+  <img src="ADD%20STUDENT.png" alt="Add Student" width="800">
+</p>
 
-### 4. Delete Student
-![Delete Student](DELETE%20STUDENT.png)
+<h3 align="center">3. View Students</h3>
+<p align="center">
+  <img src="VIEWSTUDENT.png" alt="View Students" width="800">
+</p>
+
+<h3 align="center">4. Delete Student</h3>
+<p align="center">
+  <img src="DELETE%20STUDENT.png" alt="Delete Student" width="800">
+</p>
 
 
 
