@@ -471,18 +471,18 @@ function displayStudents(students) {
         return;
     }
 
-    students.forEach(student => {
+   students.forEach((student, index) => {
 
-        const row = document.createElement("tr");
+    row.innerHTML = `
+        <td>${index + 1}</td>
+        <td>${student.studentName}</td>
+        <td>${student.roomNumber}</td>
+        <td>${student.admissionDate}</td>
+        <td>${student.feesPaid}</td>
+        <td>${student.pendingFees}</td>
+    `;
 
-        const values = [
-            student.studentId,
-            student.studentName,
-            student.roomNumber,
-            student.admissionDate,
-            money(student.feesPaid),
-            money(student.pendingFees)
-        ];
+});
 
         values.forEach((value, index) => {
 
