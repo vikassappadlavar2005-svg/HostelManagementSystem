@@ -400,10 +400,12 @@ tbody tr:hover {
 
 </div>
 
-<script>
+
+const API_URL = "/api/v1/hostel-students";
 
 let allStudents = [];
 
+// Format money in Indian Rupees
 const money = amount =>
     Number(amount).toLocaleString("en-IN", {
         style: "currency",
@@ -411,17 +413,19 @@ const money = amount =>
         maximumFractionDigits: 2
     });
 
+
+// LOAD ALL STUDENTS
 async function loadStudents() {
 
     const tableBody = document.getElementById("studentTableBody");
     const message = document.getElementById("message");
 
     tableBody.innerHTML =
-        '<tr><td colspan="6">Loading student records...</td></tr>';
+        '<tr><td colspan="7">Loading student records...</td></tr>';
 
     try {
 
-        const response = await fetch("/api/v1/hostel-students");
+        const response = await fetch(API_URL);
 
         if (!response.ok) {
             throw new Error("Server Error: " + response.status);
@@ -429,6 +433,7 @@ async function loadStudents() {
 
         allStudents = await response.json();
 
+        // Calculate statistics
         document.getElementById("totalStudents").textContent =
             allStudents.length;
 
@@ -441,7 +446,9 @@ async function loadStudents() {
         );
 
         document.getElementById("totalFees").textContent = money(paid);
-        document.getElementById("pendingFees").textContent = money(pending);
+
+        document.getElementById("pendingFees").textContent =
+            money(pending);
 
         displayStudents(allStudents);
 
@@ -450,15 +457,17 @@ async function loadStudents() {
 
     } catch (error) {
 
-        console.error(error);
+        console.error("Error loading students:", error);
 
         tableBody.innerHTML =
-            '<tr><td colspan="6">Unable to load student records.</td></tr>';
+            '<tr><td colspan="7">Unable to load student records.</td></tr>';
 
         message.textContent = error.message;
     }
 }
 
+
+// DISPLAY STUDENTS
 function displayStudents(students) {
 
     const tableBody = document.getElementById("studentTableBody");
@@ -466,50 +475,68 @@ function displayStudents(students) {
     tableBody.innerHTML = "";
 
     if (students.length === 0) {
+
         tableBody.innerHTML =
-            '<tr><td colspan="6">No student records found.</td></tr>';
+            '<tr><td colspan="7">No student records found.</td></tr>';
+
         return;
     }
 
-   students.forEach((student, index) => {
+    students.forEach((student, index) => {
 
-    row.innerHTML = `
-        <td>${index + 1}</td>
-        <td>${student.studentName}</td>
-        <td>${student.roomNumber}</td>
-        <td>${student.admissionDate}</td>
-        <td>${student.feesPaid}</td>
-        <td>${student.pendingFees}</td>
-    `;
+        const row = document.createElement("tr");
 
-});
+        // Serial number
+        const serialCell = document.createElement("td");
+        serialCell.textContent = index + 1;
+        row.appendChild(serialCell);
 
-        values.forEach((value, index) => {
+        // Actual database Student ID
+        const idCell = document.createElement("td");
+        idCell.textContent = student.studentId;
+        idCell.className = "id";
+        row.appendChild(idCell);
 
-            const cell = document.createElement("td");
-            cell.textContent = value ?? "";
+        // Student name
+        const nameCell = document.createElement("td");
+        nameCell.textContent = student.studentName;
+        row.appendChild(nameCell);
 
-            if (index === 0) cell.className = "id";
-            if (index === 2) {
-                const badge = document.createElement("span");
-                badge.className = "room";
-                badge.textContent = value ?? "";
-                cell.textContent = "";
-                cell.appendChild(badge);
-            }
+        // Room number
+        const roomCell = document.createElement("td");
+        const roomBadge = document.createElement("span");
+        roomBadge.className = "room";
+        roomBadge.textContent = student.roomNumber;
+        roomCell.appendChild(roomBadge);
+        row.appendChild(roomCell);
 
-            if (index === 5 && Number(student.pendingFees) === 0) {
-                cell.className = "status";
-            }
+        // Admission date
+        const dateCell = document.createElement("td");
+        dateCell.textContent = student.admissionDate;
+        row.appendChild(dateCell);
 
-            row.appendChild(cell);
-        });
+        // Fees paid
+        const paidCell = document.createElement("td");
+        paidCell.textContent = money(student.feesPaid);
+        row.appendChild(paidCell);
+
+        // Pending fees
+        const pendingCell = document.createElement("td");
+        pendingCell.textContent = money(student.pendingFees);
+
+        if (Number(student.pendingFees) === 0) {
+            pendingCell.className = "status";
+        }
+
+        row.appendChild(pendingCell);
 
         tableBody.appendChild(row);
 
     });
 }
 
+
+// SEARCH STUDENTS
 function searchStudents() {
 
     const search = document
@@ -518,9 +545,13 @@ function searchStudents() {
         .trim();
 
     const filtered = allStudents.filter(student =>
+
         String(student.studentId).includes(search) ||
+
         String(student.studentName).toLowerCase().includes(search) ||
+
         String(student.roomNumber).toLowerCase().includes(search)
+
     );
 
     displayStudents(filtered);
@@ -529,7 +560,10 @@ function searchStudents() {
         "Showing " + filtered.length + " matching records.";
 }
 
+
+// LOAD STUDENTS WHEN PAGE OPENS
 loadStudents();
+
 
 </script>
 
