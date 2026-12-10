@@ -350,11 +350,11 @@ HostelManagementSystem/
 │               └── script.js
 │
 └── screenshots/
-    ├── login.png
     ├── dashboard.png
-    ├── student-list.png
-    ├── add-student.png
-    └── update-student.png
+    ├── add.png
+    ├── view.png
+ 
+    
 ```
 
 ---
